@@ -4,9 +4,7 @@ Durumlar Açık, Sürüyor, Bekliyor ve İncelemede. Sorumlu ve çalışma dalı
 
 | Kimlik | Hedef | Sorumlu / dal | Durum ve son doğrulama | Bağımlılık veya engel | Sonraki adım ve kabul ölçütü | Kaynak |
 | --- | --- | --- | --- | --- | --- | --- |
-| PI-01 | Pi erişimi ve envanteri | Atanmadı | Açık. Pi durumu bilinmiyor. | Yetkili LAN | Pi'yi bul, SSH kimliğini doğrula ve işletim sistemi, WM1302 arayüzü, ağ, NTP ve servis envanterini kaydet. | [Erişim](../docs/pi-erisim.md), s. 6–7 |
-| PI-02 | ChirpStack ve MQTT | Atanmadı | Açık. | PI-01 | WM1302 ve ChirpStack ile MQTT broker'ı yapılandır. Ağ geçidi kaydını, yetkili aboneliği ve yeniden açılışta servislerin durumunu doğrula. | s. 6–7, 14–15 |
-| PI-03 | Gerçek LoRaWAN uplink | Atanmadı | Bekliyor. Canlı akış doğrulanmadı. | PI-02, kullanıcı firmware teslimi | Cihazları bölgelerle eşle. Üç bölgeden uplink'i ChirpStack ve broker'da doğrula, örnek payload'ı ekiple paylaş. | s. 6–7, 14 |
+| PI-03 | Gerçek LoRaWAN uplink | Atanmadı | Bekliyor. WM1302 ONLINE, test düğümü 0261c149f4c5e4a9 ve OTAA anahtarı ChirpStack'te doğrulandı. | Kullanıcı firmware teslimi ve fiziksel test kartı | İlk OTAA join ve FPort 10 uplink'ini doğrula. Ardından üç bölgeyi eşleştir ve örnek payload'ı ekiple paylaş. | [Cihaz bağlantısı](../docs/pi-erisim.md#ilk-test-düğümü), s. 6–7, 14 |
 | INT-01 | Ölçüm ve uyarı sözleşmesi | Atanmadı | Açık. Mobil taşıma seçimi bekliyor. | Firmware ayrıntıları, ekip kararı | Topic, cihaz/bölge, zaman, ölçüm birimleri, şema sürümü, risk çıktısı ve hata davranışı için ortak örnek hazırla. Taşıma ve kodlama kararını kaydet. | s. 7, 10–12 |
 | BCK-01 | Uplink alımı ve depolama | Atanmadı | Açık. | INT-01 taslağı | MQTT olayını çözümle, doğrula ve zaman damgasıyla kaydet. Geçerli, eksik, hatalı ve yinelenen örnekleri test et. | s. 7, 11 |
 | BCK-02 | Kesinti ve yeniden aktarım | Atanmadı | Açık. | BCK-01 | Bağlantı kesintisini simüle et, tamponun toparlandığını ve tekrar eden olayların ölçüm veya uyarıyı çoğaltmadığını doğrula. | s. 7, 11–12 |
